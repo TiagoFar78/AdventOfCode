@@ -134,18 +134,28 @@ public class Day07Part2 extends Challenge {
     }
 
     private void printDependencyGraph() {
-        String[] replacedLines = replacedInSamePlace();
+        List<String> input = new ArrayList<>();
+        Scanner reader = getInputFile();
+        while (reader.hasNextLine()) {
+            input.add(reader.nextLine());
+        }
+        reader.close();
+        
+        String[] replacedLines = replacedInSamePlace(input.toArray(new String[0]));
+        for (int i = 0; i < 15; i++) {
+            replacedLines = replacedInSamePlace(replacedLines);
+        }
+        
         Map<String, Set<String>> dependencies = buildDependenciesMap(replacedLines);
         printPathToSucess(dependencies, "X", new HashSet<>(), 0);
     }
 
-    private String[] replacedInSamePlace() {
+    private String[] replacedInSamePlace(String[] input) {
         Map<String, Set<String>> betweenPhrases = new HashMap<>();
         StringBuilder lines = new StringBuilder();
         lines.append("\n");
         Scanner reader = getInputFile();
-        while (reader.hasNextLine()) {
-            String line = reader.nextLine();
+        for (String line : input) {
             String[] parts = line.split(" is ");
             if (parts[1].startsWith("between ")) {
                 putInMap(betweenPhrases, parts[1], parts[0]);
